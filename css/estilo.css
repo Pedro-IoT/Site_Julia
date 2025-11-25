@@ -1,0 +1,306 @@
+*{
+    box-sizing: border-box;
+}
+
+body{
+    background-color: #FDF5F5;
+    margin: 0;
+}
+
+.navbar{
+    display: flex;
+    flex-flow: row wrap;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    background-color: #FDF5F5;
+}
+
+.logo{
+    margin-left: 10%;
+    flex: 20%;
+    text-align: left;
+}
+
+.logo h1{
+    color: #4A403A;
+    font-size: 34px;
+}
+
+.menu{
+    flex: 70%;
+    text-align: right;
+    padding: 20px;
+}
+
+.menu a{
+    color: #4A403A;
+    text-decoration: none;
+    font-size: 20px;
+    padding: 20px 16px;
+}
+
+.menu a:hover{
+    color: #D4A5A5;
+    border-top: 4px solid #D4A5A5;
+}
+
+#botao{
+    background-color: #4A403A;
+    color: #FDF5F5;
+    padding: 10px 25px;
+    border-radius: 5px;
+    margin-left: 5%;
+    margin-right: 10%;
+}
+
+#botao:hover{
+    border: none;
+    background-color: #D4A5A5;
+    color: #4A403A;
+}
+
+.header{
+    color: #4A403A;
+    font-family: 'Playfair Display', serif;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 50px 20px;
+    height: 80vh;
+}
+.header h2{
+    font-size: 4rem;
+    font-weight: 400;
+    line-height: 1.2;
+}
+
+.header h2 em {
+    font-style: italic;
+}
+
+.headline{
+    margin-left: 5%;
+    width: 45%;
+    text-align: left;
+}
+
+.mockup-container {
+    position: relative;
+    height: 400px;
+    max-width: 800px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 20px 0;
+    width: 50%;
+}
+
+.phone {
+    width: 200px;
+    height: 400px;
+    object-fit: cover; 
+    position: absolute; 
+    transition: transform 0.3s ease;
+}
+
+.phone-center {
+    z-index: 3;
+    transform: scale(1.1);
+}
+
+.phone-left {
+    z-index: 1;
+    left: 50%;
+    transform: translateX(-110%) rotate(-15deg) translateY(20px);
+}
+
+.phone-right {
+    z-index: 2;
+    left: 50%;
+    transform: translateX(10%) rotate(15deg) translateY(20px);
+}
+
+.areaDoBotao{
+    display: grid;
+    place-items: center;
+    
+}
+
+.botaoConheca{
+    text-decoration: none;
+    color: #4A403A;
+    border: solid #4A403A;
+    border-radius: 7px;
+    padding: 15px 40px;
+    font-size: 1.2rem;
+    transition: all 0.3s;
+}
+
+.botaoConheca:hover{
+    background-color: #4A403A;
+    color: #D4A5A5;
+}
+
+section{
+    display: inline-block;
+    margin-top: 80px;
+    margin-left: 5%;
+    margin-right: 5%;
+    text-align: center;
+}
+
+section h2{
+    width: 100%;
+    font-size: 50px;
+    margin: 0;
+    font-family: "Lobster", cursive;
+    font-weight: bold;
+    color: #D4A5A5;
+}
+
+/* --- Container Pai (A área cinza envolta dos cards) --- */
+.servicos {
+    display: flex;          /* Ativa o Flexbox */
+    justify-content: center; /* Centraliza os cards no meio da tela */
+    gap: 30px;              /* Espaço entre os cards */
+    flex-wrap: wrap;        /* Permite quebrar linha em telas menores */
+    margin-top: 5%;
+    width: 100%;            /* Garante que o container use a largura toda */
+}
+
+/* --- O Card Individual --- */
+.card {
+    /* Dimensões */
+    width: 30%;
+    min-width: 280px;       /* Garante que não fique muito estreito */
+    min-height: 350px;      /* O SEGREDO: Altura fixa para não encolher */
+    
+    /* Alinhamento Interno */
+    display: flex;
+    flex-direction: column;
+    justify-content: center; /* Centraliza o texto verticalmente */
+    align-items: center;     /* Centraliza horizontalmente */
+    text-align: center;      /* Garante que o texto fique centralizado */
+
+    /* Estilo Visual */
+    padding: 30px 20px;      /* Um pouco mais de padding vertical ajuda */
+    border: 1px solid #D4A5A5;
+    border-radius: 10px;
+    cursor: pointer;
+    
+    /* Suavidade */
+    transition: all 0.3s ease; /* Faz a cor mudar suavemente */
+}
+
+/* Tipografia */
+.card h3 {
+    font-size: 25px;
+    margin-bottom: 15px;
+}
+
+.card p {
+    font-size: 17px;
+    line-height: 1.5; /* Melhora a leitura */
+}
+
+/* Imagem/Ícone */
+.imagem {
+    width: 35px;
+    height: 35px;
+    margin-bottom: 20px; /* Espaço entre o ícone e o título */
+}
+
+/* --- Lógica do Hover (Troca de Conteúdo) --- */
+
+/* Esconde o texto novo inicialmente */
+.texto-oculto {
+    display: none;
+}
+
+/* 2. Quando passa o mouse no Card: */
+.card:hover {
+    background-color: #D4A5A5;
+    color: #4A403A;
+    transform: translateY(-5px); /* O pulinho para cima */
+}
+
+/* 3. O Pulo do Gato:
+   Ao passar o mouse, escondemos TODO o bloco ".card-text".
+   Como sua imagem e o título antigo estão dentro dele, eles somem juntos. */
+.card:hover .card-text {
+    display: none;
+}
+
+/* 4. Ao passar o mouse, mostramos o bloco oculto */
+.card:hover .texto-oculto {
+    display: block;
+    animation: fadeIn 0.4s; /* Efeito suave */
+}
+
+/* Animação de entrada */
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+footer {
+    background-color: #4A403A; /* Aquele marrom escuro da sua paleta */
+    color: #FDF5F5; /* O bege claro para o texto */
+    padding-top: 50px;
+    margin-top: 50px;
+    font-family: 'Playfair Display', serif; /* Ou a fonte sans-serif que você usou nos textos */
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-around; /* Espalha as colunas */
+    flex-wrap: wrap; /* Permite quebrar linha no celular */
+    max-width: 1200px;
+    margin: 0 auto;
+    padding-bottom: 30px;
+}
+
+.footer-section {
+    margin: 20px;
+    min-width: 200px;
+}
+
+.footer-section h3 {
+    font-size: 1.5rem;
+    margin-bottom: 15px;
+}
+
+.footer-section h4 {
+    font-size: 1.2rem;
+    margin-bottom: 15px;
+    border-bottom: 1px solid #FDF5F5; /* Uma linha fina decorativa */
+    display: inline-block;
+    padding-bottom: 5px;
+}
+
+.footer-section ul {
+    list-style: none;
+}
+
+.footer-section a {
+    color: #FDF5F5;
+    text-decoration: none;
+    display: block;
+    margin-bottom: 8px;
+    transition: 0.3s;
+}
+
+.footer-section a:hover {
+    color: #dcbfa4;
+    padding-left: 5px;
+}
+
+.footer-bottom {
+    background-color: #3e332d;
+    text-align: center;
+    padding: 15px;
+    font-size: 0.9rem;
+}
